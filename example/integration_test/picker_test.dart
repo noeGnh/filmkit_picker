@@ -4,12 +4,12 @@ import 'dart:ui' as ui;
 import 'package:camera/camera.dart';
 import 'package:filmkit/filmkit.dart';
 import 'package:filmkit_picker/filmkit_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:video_player/video_player.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:photo_manager/photo_manager.dart';
+import 'package:video_player/video_player.dart';
 
 /// The picker against the device's real photo library. Access must be given beforehand
 /// (`adb shell pm grant`, `xcrun simctl privacy grant photos`): the system prompt can't be

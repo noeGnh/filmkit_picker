@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:filmkit/filmkit.dart';
 import 'package:filmkit_picker/filmkit_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MaterialApp(title: 'filmkit_picker', home: HomePage()));
 

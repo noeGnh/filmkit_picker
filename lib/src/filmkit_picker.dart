@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:filmkit/filmkit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'media_library.dart';
 import 'picked_media.dart';
