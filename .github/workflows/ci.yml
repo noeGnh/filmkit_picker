@@ -10,8 +10,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # The Flutter version the package is developed with (Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0).
-  FLUTTER_VERSION: 3.47.2
+  # The Flutter version the package is developed with (Gradle 9.5.0, AGP 9.3.1, Kotlin 2.4.20).
+  FLUTTER_VERSION: 3.50.1
 
 jobs:
   dart:
@@ -68,10 +68,6 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - uses: gradle/actions/setup-gradle@v5
-      # Built before the emulator starts, then installed there to give it the photo access
-      # (flutter test reinstalls it and keeps the permissions).
-      - run: flutter build apk --debug
-        working-directory: example
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 36
@@ -82,13 +78,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
           working-directory: example
-          script: |
-            adb install -r build/app/outputs/flutter-apk/app-debug.apk
-            adb shell pm grant dev.noegnh.filmkit_picker_example android.permission.READ_MEDIA_IMAGES
-            adb shell pm grant dev.noegnh.filmkit_picker_example android.permission.READ_MEDIA_VIDEO
-            adb shell pm grant dev.noegnh.filmkit_picker_example android.permission.CAMERA
-            adb shell pm grant dev.noegnh.filmkit_picker_example android.permission.RECORD_AUDIO
-            flutter test integration_test/picker_test.dart
+          script: sh ../tool/ci_android_test.sh
 
   ios:
     name: iOS build and integration tests (simulator)
